@@ -102,7 +102,7 @@
         "@types/node": "26.6.11",
         "@vitest/coverage-v8": "5.1.2",
         "conventional-changelog-conventionalcommits": "9.3.1",
-        "eslint": "10.15.0",
+        "eslint": "10.16.0",
         "execa": "10.2.1",
         "husky": "9.1.7",
         "prettier": "3.10.1",
