@@ -65,7 +65,7 @@
         "prepare": "husky"
     },
     "dependencies": {
-        "@ai-sdk/amazon-bedrock": "5.0.151",
+        "@ai-sdk/amazon-bedrock": "5.0.152",
         "@ai-sdk/anthropic": "4.0.112",
         "@ai-sdk/openai": "4.0.126",
         "@aws-sdk/client-bedrock": "3.1182.0",
