@@ -91,9 +91,12 @@ async function setupOllamaModel(
         return { baseUrl: baseUrl.trim(), model: null };
     }
 
-    const selectedModel = await promptUI.select({
+    const selectedModel = await promptUI.autocomplete({
         message: 'Select the Ollama model to use',
         options: modelChoices,
+        maxItems: 8,
+        placeholder: 'Type to search models',
+        validate: (value) => (typeof value === 'string' ? undefined : 'Select a matching model'),
         initialValue:
             currentConfig?.model && modelChoices.some((c) => c.value === currentConfig?.model)
                 ? currentConfig.model
