@@ -114,9 +114,12 @@ async function setupOpenRouterModel(
         return { baseUrl: baseUrl.trim(), apiKey: persistedApiKey, model: null } as const satisfies ModelSetupResult;
     }
 
-    const selectedModel = await promptUI.select({
+    const selectedModel = await promptUI.autocomplete({
         message: 'Select the OpenRouter model to use',
         options: modelChoices,
+        maxItems: 8,
+        placeholder: 'Type to search models',
+        validate: (value) => (typeof value === 'string' ? undefined : 'Select a matching model'),
         initialValue:
             currentConfig?.model && modelChoices.some((c) => c.value === currentConfig?.model)
                 ? currentConfig.model

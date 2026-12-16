@@ -112,9 +112,12 @@ async function setupAnthropicModel(
         return { baseUrl: baseUrl.trim(), apiKey: persistedApiKey, model: null };
     }
 
-    const selectedModel = await promptUI.select({
+    const selectedModel = await promptUI.autocomplete({
         message: 'Select the Anthropic model to use',
         options: modelChoices,
+        maxItems: 8,
+        placeholder: 'Type to search models',
+        validate: (value) => (typeof value === 'string' ? undefined : 'Select a matching model'),
         initialValue:
             currentConfig?.model && modelChoices.some((c) => c.value === currentConfig?.model)
                 ? currentConfig.model
